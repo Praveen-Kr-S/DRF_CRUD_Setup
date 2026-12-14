@@ -3,5 +3,11 @@ from django.urls import path,include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',include('Students.urls'))
+    path('',include('Students.urls')),
+    
+    path(
+        "api/auth/",
+        include("JwtAuthentication.urls")
+    ),
+
 ]

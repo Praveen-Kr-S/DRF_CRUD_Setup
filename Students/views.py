@@ -4,8 +4,10 @@ from rest_framework.response import Response
 import rest_framework.status as status
 from .models import Student
 from .serializers import StudentSerializers
+from rest_framework.permissions import IsAuthenticated
 
 class AllStudents(APIView):
+    permission_classes = [IsAuthenticated]
     #set of variables and functions
     def get(self,request):
         allstudents = Student.objects.all()
@@ -14,6 +16,7 @@ class AllStudents(APIView):
         return Response(serializer.data,status=status.HTTP_200_OK)
 
 class AddStudent(APIView):
+    permission_classes = [IsAuthenticated]
     def post(self,request):
         studentserializer = StudentSerializers(data=request.data)
         if studentserializer.is_valid():
@@ -22,6 +25,7 @@ class AddStudent(APIView):
         return Response(studentserializer.errors,status=status.HTTP_400_BAD_REQUEST)
 
 class EditStudent(APIView):
+    permission_classes = [IsAuthenticated]
     def put(self,request,id):
         try:
             student = Student.objects.get(id=id)
@@ -35,7 +39,9 @@ class EditStudent(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
+
 class DeleteStudent(APIView):
+    permission_classes = [IsAuthenticated]
     def delete(self,request,id):
         try:
             student = Student.objects.get(id=id)

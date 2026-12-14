@@ -28,7 +28,16 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'Students',
     'rest_framework',
+    "JwtAuthentication",
+    "corsheaders",
 ]
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ),
+}
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
